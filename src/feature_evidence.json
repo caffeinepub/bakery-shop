@@ -1,0 +1,157 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-product-listing-page-that-displays-bakery-items-bread-cakes-pastries-cookies-etc-with-product-images-names-prices-and-descriptions-include-filtering-options-by-category-and-search-functionality",
+      "featureTitle": "Create a product listing page that displays bakery items (bread, cakes, pastries, cookies, etc.) with product images, names, prices, and descriptions. Include filtering options by category and search functionality.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-shopping-cart-functionality-where-users-can-add-bakery-items-adjust-quantities-view-cart-total-and-remove-items-cart-should-persist-during-the-session",
+      "featureTitle": "Implement shopping cart functionality where users can add bakery items, adjust quantities, view cart total, and remove items. Cart should persist during the session.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CartItem.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-authentication-using-internet-identity-allowing-users-to-create-accounts-log-in-and-log-out-display-user-status-in-the-header",
+      "featureTitle": "Implement user authentication using Internet Identity, allowing users to create accounts, log in, and log out. Display user status in the header.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-checkout-flow-where-users-can-review-their-cart-enter-delivery-details-name-address-phone-number-and-place-orders-store-orders-in-the-backend-with-order-id-items-total-and-delivery-information",
+      "featureTitle": "Create a checkout flow where users can review their cart, enter delivery details (name, address, phone number), and place orders. Store orders in the backend with order ID, items, total, and delivery information.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-order-management-system-where-users-can-view-their-order-history-with-order-ids-dates-items-purchased-total-amounts-and-order-status-pending-confirmed-delivered-include-an-admin-view-for-the-bakery-owner-to-see-all-orders-and-update-order-statuses",
+      "featureTitle": "Build an order management system where users can view their order history with order IDs, dates, items purchased, total amounts, and order status (pending, confirmed, delivered). Include an admin view for the bakery owner to see all orders and update order statuses.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/OrderCard.tsx",
+        "frontend/src/pages/AdminOrdersPage.tsx",
+        "frontend/src/pages/MyOrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-for-the-bakery-e-commerce-site-with-warm-inviting-colors-earth-tones-soft-creams-warm-browns-clean-typography-optimized-for-product-presentation-and-a-layout-that-emphasizes-product-imagery-and-easy-navigation-apply-this-style-consistently-across-all-pages",
+      "featureTitle": "Design a cohesive visual theme for the bakery e-commerce site with warm, inviting colors (earth tones, soft creams, warm browns), clean typography optimized for product presentation, and a layout that emphasizes product imagery and easy navigation. Apply this style consistently across all pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-bakery-product-images-as-static-assets-in-frontend-public-assets-generated-and-display-them-in-the-product-listing-page",
+      "featureTitle": "Render generated bakery product images as static assets in frontend/public/assets/generated and display them in the product listing page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "kind": "build_request",
+  "title": "Build e-commerce bakery website with product listings, cart, and checkout",
+  "projectName": "Bakery Shop",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a product listing page that displays bakery items (bread, cakes, pastries, cookies, etc.) with product images, names, prices, and descriptions. Include filtering options by category and search functionality.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product grid displays at least 6-8 bakery items",
+        "Each product card shows image, name, price, and brief description",
+        "Category filter allows filtering by bread, cakes, pastries, cookies",
+        "Search bar filters products by name in real-time",
+        "Products are stored in backend and fetched via query"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement shopping cart functionality where users can add bakery items, adjust quantities, view cart total, and remove items. Cart should persist during the session.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Add to cart button on each product card",
+        "Cart icon in header shows item count",
+        "Cart page displays all added items with images, names, prices, and quantities",
+        "Users can increase/decrease quantity or remove items",
+        "Total price updates automatically",
+        "Cart state persists in backend for authenticated users"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement user authentication using Internet Identity, allowing users to create accounts, log in, and log out. Display user status in the header.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login button in header triggers Internet Identity authentication",
+        "After login, display user principal or greeting",
+        "Logout button clears authentication",
+        "Protected routes require authentication",
+        "User identity is linked to cart and orders"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a checkout flow where users can review their cart, enter delivery details (name, address, phone number), and place orders. Store orders in the backend with order ID, items, total, and delivery information.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout button navigates from cart to checkout page",
+        "Checkout form collects name, delivery address, and phone number",
+        "Order summary displays items, quantities, and total price",
+        "Place Order button creates order record in backend",
+        "Order confirmation page shows order ID and details",
+        "Cart is cleared after successful order placement"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build an order management system where users can view their order history with order IDs, dates, items purchased, total amounts, and order status (pending, confirmed, delivered). Include an admin view for the bakery owner to see all orders and update order statuses.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "My Orders page shows authenticated user's order history",
+        "Each order displays order ID, date, items, total, and status",
+        "Admin panel accessible to bakery owner shows all customer orders",
+        "Admin can update order status from pending to confirmed to delivered",
+        "Orders are stored in backend with timestamps and user associations"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design a cohesive visual theme for the bakery e-commerce site with warm, inviting colors (earth tones, soft creams, warm browns), clean typography optimized for product presentation, and a layout that emphasizes product imagery and easy navigation. Apply this style consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses warm, bakery-appropriate colors (not blue/purple)",
+        "Typography is clear and readable for product names and prices",
+        "Layout emphasizes product images with clean white space",
+        "Navigation is intuitive with clear sections for products, cart, and orders",
+        "Design feels cohesive across home, products, cart, checkout, and order pages"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Render generated bakery product images as static assets in frontend/public/assets/generated and display them in the product listing page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated product images are stored in frontend/public/assets/generated",
+        "Product cards display the corresponding generated images",
+        "Images load correctly and are properly sized"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication, not third-party providers",
+    "All backend logic must be in a single Motoko actor",
+    "Do not modify immutable frontend paths: useInternetIdentity.ts, useInternetIdentity.tsx, useActor.ts, main.tsx, components/ui"
+  ],
+  "nonGoals": [
+    "Payment gateway integration (Stripe or other external payment processors)",
+    "Real-time inventory tracking",
+    "Email notifications for orders",
+    "SMS notifications",
+    "Advanced analytics or reporting",
+    "Multi-vendor support",
+    "Shipping integration with courier services"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Fresh bread loaf with golden crust product photo (bread-loaf.dim_400x400.png)",
+      "Chocolate cake with frosting product photo (chocolate-cake.dim_400x400.png)",
+      "Croissant pastry product photo (croissant.dim_400x400.png)",
+      "Chocolate chip cookies product photo (cookies.dim_400x400.png)",
+      "Cupcakes with colorful frosting product photo (cupcakes.dim_400x400.png)",
+      "Baguette bread product photo (baguette.dim_400x400.png)",
+      "Bakery hero banner with warm, inviting atmosphere (hero-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

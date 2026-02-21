@@ -1,0 +1,20 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, theme provider, and all route definitions including home, products, cart, checkout, orders, and admin pages.",
+  "frontend/src/index.css": "Global styles with warm bakery-themed OKLCH color palette featuring earth tones, creams, and soft browns for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with bakery color tokens, custom fonts, warm shadows, and design system utilities.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including products, cart, orders, user profiles, and admin functions with proper cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component that provides consistent header and footer across all pages.",
+  "frontend/src/components/Header.tsx": "Navigation header with logo, menu links, cart icon with item count badge, user profile display, and login/logout functionality.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright information and attribution link to caffeine.ai with proper UTM tracking.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup collecting name, address, and phone with proper loading state handling.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card displaying image, name, price, description, category badge, stock info, and add-to-cart button.",
+  "frontend/src/components/CartItem.tsx": "Cart item component with product details, quantity controls (increase/decrease), remove button, and price calculations.",
+  "frontend/src/components/OrderCard.tsx": "Order display card showing order ID, date, status badge, delivery details, items list, and total amount.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero banner, welcome message, feature highlights, and call-to-action sections promoting the bakery.",
+  "frontend/src/pages/ProductsPage.tsx": "Product listing page with search input, category filter dropdown, and responsive grid of product cards.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page displaying cart items with quantity controls, order summary card, and checkout button.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page with delivery details form, order summary, and place order functionality.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page showing success message, order details, delivery information, and navigation options.",
+  "frontend/src/pages/MyOrdersPage.tsx": "User order history page displaying all orders with status, dates, and details for authenticated users.",
+  "frontend/src/pages/AdminOrdersPage.tsx": "Admin panel for managing all customer orders with status update controls, restricted to admin users only."
+}

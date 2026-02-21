@@ -1,0 +1,248 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Bakery Shop E-commerce Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create product listing page with filtering, search, and display of bakery items",
+      "acceptanceCriteria": [
+        "Product grid displays at least 6-8 bakery items",
+        "Each product card shows image, name, price, and brief description",
+        "Category filter allows filtering by bread, cakes, pastries, cookies",
+        "Search bar filters products by name in real-time",
+        "Products are stored in backend and fetched via query"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create hook to fetch products from backend using getProducts query. Include search functionality via searchProducts and category filtering via filterProductsByCategory."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "create",
+          "description": "Create products listing page with grid layout displaying product cards. Include search input that filters products in real-time and category filter dropdown (bread, cakes, pastries, cookies). Each product card shows image from frontend/public/assets/generated, name, price, and description. Wire generated images: bread-loaf.dim_400x400.png, chocolate-cake.dim_400x400.png, croissant.dim_400x400.png, cookies.dim_400x400.png, cupcakes.dim_400x400.png, baguette.dim_400x400.png using the full workspace path frontend/public/assets/generated/<filename>."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable product card component displaying product image, name, price, description, and add-to-cart button. Use bakery-appropriate styling with warm colors."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /products pointing to ProductsPage component. Set up React Router if not already configured."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement shopping cart UI with add/remove items, quantity adjustment, and persistent cart state",
+      "acceptanceCriteria": [
+        "Add to cart button on each product card",
+        "Cart icon in header shows item count",
+        "Cart page displays all added items with images, names, prices, and quantities",
+        "Users can increase/decrease quantity or remove items",
+        "Total price updates automatically",
+        "Cart state persists in backend for authenticated users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create cart hook to manage cart state via backend capabilities: getCart to fetch current cart, addToCart to add items with quantity, removeFromCart to remove items. Use React Query for caching and automatic refetching. Use the authorization component to ensure users are authenticated before accessing cart functions."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create header component with navigation links, cart icon showing item count badge, and login/logout button using the authorization component. Use the authorization component to display user status and authentication controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create cart page displaying all cart items with product images from frontend/public/assets/generated, names, prices, and quantity controls. Include increase/decrease quantity buttons (call addToCart with updated quantity), remove item button (call removeFromCart), and total price display. Show empty cart message when no items. Include checkout button navigating to /checkout. Use the authorization component to ensure only authenticated users can access this page."
+        },
+        {
+          "path": "frontend/src/components/CartItem.tsx",
+          "operation": "create",
+          "description": "Create reusable cart item component displaying product details, quantity controls, and remove button. Apply warm bakery theme styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /cart pointing to CartPage component. Integrate Header component into app layout so it appears on all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Internet Identity authentication with user status display and profile setup",
+      "acceptanceCriteria": [
+        "Login button in header triggers Internet Identity authentication",
+        "After login, display user principal or greeting",
+        "Logout button clears authentication",
+        "Protected routes require authentication",
+        "User identity is linked to cart and orders"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create hook to manage user profiles via backend: getCallerUserProfile to fetch current user's profile, saveCallerUserProfile to save profile with name, address, and phone. Use the authorization component's profile setup pattern to handle first-time user profile creation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal for first-time user profile setup collecting name, address, and phone number. Show only when user is authenticated but has no profile (userProfile === null and isFetched === true). Use the authorization component's pattern to prevent modal flash on load. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Integrate login/logout functionality using the authorization component's LoginButton pattern. Display user's name from profile instead of principal when available. Clear queryClient cache on logout. Use the authorization component to manage authentication state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap protected routes (cart, checkout, orders) with authentication checks using the authorization component. Redirect unauthenticated users to login or show AccessDeniedScreen. Integrate ProfileSetupModal at app level to prompt new users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create checkout flow with delivery details form and order placement",
+      "acceptanceCriteria": [
+        "Checkout button navigates from cart to checkout page",
+        "Checkout form collects name, delivery address, and phone number",
+        "Order summary displays items, quantities, and total price",
+        "Place Order button creates order record in backend",
+        "Order confirmation page shows order ID and details",
+        "Cart is cleared after successful order placement"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Create orders hook to manage order operations: placeOrder to submit new order with delivery details and cart items, getUserOrders to fetch user's order history, getOrder to fetch single order details. Use React Query mutations for order placement with optimistic updates. Use the authorization component to ensure only authenticated users can place orders."
+        },
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create checkout page with order summary section displaying cart items, quantities, and total from useCart hook. Include form for delivery details (name, address, phone) pre-filled from user profile if available. Place Order button calls placeOrder mutation with NewOrder data. Navigate to /order-confirmation/:orderId on success and invalidate cart query. Use the authorization component to restrict access to authenticated users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation page displaying order ID, items, delivery details, and total. Fetch order details using order ID from URL params via getOrder. Show success message and link to view order history."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for /checkout and /order-confirmation/:orderId. Ensure both routes are protected and require authentication using the authorization component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build order history view for users and admin order management interface",
+      "acceptanceCriteria": [
+        "My Orders page shows authenticated user's order history",
+        "Each order displays order ID, date, items, total, and status",
+        "Admin panel accessible to bakery owner shows all customer orders",
+        "Admin can update order status from pending to confirmed to delivered",
+        "Orders are stored in backend with timestamps and user associations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyOrdersPage.tsx",
+          "operation": "create",
+          "description": "Create user order history page displaying orders via getUserOrders. Show order ID, date (format timestamp), items, total, and status for each order. Display empty state when no orders exist. Use the authorization component to ensure only authenticated users can access. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminOrdersPage.tsx",
+          "operation": "create",
+          "description": "Create admin order management page displaying all orders via getAllOrders. Show order ID, customer, date, items, total, and status. Include status dropdown for each order (pending, confirmed, delivered) calling updateOrderStatus. Use the authorization component to restrict access to admin users only - show AccessDeniedScreen for non-admins. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/OrderCard.tsx",
+          "operation": "create",
+          "description": "Create reusable order card component displaying order details including ID, date, items list, total, and status badge. Use warm bakery theme styling with status-specific colors."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for /my-orders (user order history) and /admin/orders (admin panel). Protect both routes with authentication using the authorization component. Wire admin route with admin-only guard."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add navigation link to My Orders page. Add Admin link visible only to admin users (check via isCallerAdmin from authorization component). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply cohesive bakery visual theme with warm colors, clean typography, and product-focused layout",
+      "acceptanceCriteria": [
+        "Color palette uses warm, bakery-appropriate colors (not blue/purple)",
+        "Typography is clear and readable for product names and prices",
+        "Layout emphasizes product images with clean white space",
+        "Navigation is intuitive with clear sections for products, cart, and orders",
+        "Design feels cohesive across home, products, cart, checkout, and order pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define bakery color palette using CSS custom properties with warm earth tones (browns, creams, soft oranges, warm beiges). Set base typography with clear, readable fonts. Apply global styles for consistent spacing and layout. Avoid blue or purple colors."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with bakery color palette (warm-brown, cream, soft-orange, beige shades). Configure typography scale optimized for product names and prices. Set spacing scale for clean layouts with white space."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component wrapping Header and main content area. Apply consistent bakery theme styling and warm color scheme. Use clean white space and product-focused design patterns."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to apply consistent styling and navigation across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Wire generated bakery product images into product listing UI",
+      "acceptanceCriteria": [
+        "Generated product images are stored in frontend/public/assets/generated",
+        "Product cards display the corresponding generated images",
+        "Images load correctly and are properly sized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Update product image rendering to use generated image paths from frontend/public/assets/generated. Reference the exact filenames: bread-loaf.dim_400x400.png, chocolate-cake.dim_400x400.png, croissant.dim_400x400.png, cookies.dim_400x400.png, cupcakes.dim_400x400.png, baguette.dim_400x400.png. Map products to their corresponding generated images."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Update image element to properly size and display product images from frontend/public/assets/generated. Use responsive image sizing (400x400) with proper alt text. Apply bakery theme styling to image containers."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create homepage with hero section using generated hero-banner.dim_1200x400.png from frontend/public/assets/generated/hero-banner.dim_1200x400.png. Include welcome message, featured products preview, and navigation to products page. Apply warm bakery theme with inviting atmosphere."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for / (homepage) pointing to HomePage component. Set as default landing page."
+        }
+      ]
+    }
+  ]
+}
